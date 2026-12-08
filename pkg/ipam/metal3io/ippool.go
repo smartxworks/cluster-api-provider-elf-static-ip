@@ -41,20 +41,20 @@ func (m *Metal3IPPool) GetNamespace() string {
 }
 
 func (m *Metal3IPPool) GetClusterName() string {
-	if m.IPPool.Spec.ClusterName == nil {
+	if m.Spec.ClusterName == nil {
 		return ""
 	}
 
-	return *m.IPPool.Spec.ClusterName
+	return *m.Spec.ClusterName
 }
 
 func (m *Metal3IPPool) GetPools() []ipam.Pool {
-	return toPools(m.IPPool.Spec.Pools)
+	return toPools(m.Spec.Pools)
 }
 
 func (m *Metal3IPPool) GetPreAllocations() map[string]string {
 	preAllocations := make(map[string]string)
-	for k, v := range m.IPPool.Spec.PreAllocations {
+	for k, v := range m.Spec.PreAllocations {
 		preAllocations[k] = string(v)
 	}
 
@@ -62,28 +62,28 @@ func (m *Metal3IPPool) GetPreAllocations() map[string]string {
 }
 
 func (m *Metal3IPPool) GetPrefix() int {
-	return m.IPPool.Spec.Prefix
+	return m.Spec.Prefix
 }
 
 func (m *Metal3IPPool) GetGateway() string {
-	if m.IPPool.Spec.Gateway == nil {
+	if m.Spec.Gateway == nil {
 		return ""
 	}
 
-	return string(*m.IPPool.Spec.Gateway)
+	return string(*m.Spec.Gateway)
 }
 
 func (m *Metal3IPPool) GetDNSServers() []string {
-	dnsServers := make([]string, 0, len(m.IPPool.Spec.DNSServers))
-	for i := range len(m.IPPool.Spec.DNSServers) {
-		dnsServers = append(dnsServers, string(m.IPPool.Spec.DNSServers[i]))
+	dnsServers := make([]string, 0, len(m.Spec.DNSServers))
+	for i := range len(m.Spec.DNSServers) {
+		dnsServers = append(dnsServers, string(m.Spec.DNSServers[i]))
 	}
 
 	return dnsServers
 }
 
 func (m *Metal3IPPool) GetNamePrefix() string {
-	return m.IPPool.Spec.NamePrefix
+	return m.Spec.NamePrefix
 }
 
 type Metal3Pool struct {
