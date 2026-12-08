@@ -31,7 +31,7 @@ func toIPPool(mIPPool ipamv1.IPPool) ipam.IPPool {
 }
 
 func toPools(pool []ipamv1.Pool) []ipam.Pool {
-	ipamPools := []ipam.Pool{}
+	ipamPools := make([]ipam.Pool, 0, len(pool))
 	for _, p := range pool {
 		ipamPool := toPool(p)
 		ipamPools = append(ipamPools, ipamPool)

@@ -44,9 +44,9 @@ import (
 	"k8s.io/client-go/tools/clientcmd/api"
 	"k8s.io/klog/v2"
 	addonsv1 "sigs.k8s.io/cluster-api/api/addons/v1beta1"
-	bootstrapv1 "sigs.k8s.io/cluster-api/api/bootstrap/kubeadm/v1beta1"
-	controlplanev1 "sigs.k8s.io/cluster-api/api/controlplane/kubeadm/v1beta1"
-	capiv1 "sigs.k8s.io/cluster-api/api/core/v1beta1"
+	bootstrapv1 "sigs.k8s.io/cluster-api/api/bootstrap/kubeadm/v1beta2"
+	controlplanev1 "sigs.k8s.io/cluster-api/api/controlplane/kubeadm/v1beta2"
+	capiv1 "sigs.k8s.io/cluster-api/api/core/v1beta2"
 	clusterctlv1 "sigs.k8s.io/cluster-api/cmd/clusterctl/api/v1alpha3"
 	capiutil "sigs.k8s.io/cluster-api/util"
 	ctrl "sigs.k8s.io/controller-runtime"
@@ -173,7 +173,7 @@ func NewTestEnvironment(ctx goctx.Context) *TestEnvironment {
 func (t *TestEnvironment) StartManager(ctx goctx.Context) error {
 	ctx, cancel := goctx.WithCancel(ctx)
 	t.cancel = cancel
-	return t.Manager.Start(ctx)
+	return t.Start(ctx)
 }
 
 func (t *TestEnvironment) Stop() error {
@@ -189,7 +189,7 @@ func (t *TestEnvironment) Stop() error {
 func (t *TestEnvironment) Cleanup(ctx goctx.Context, objs ...client.Object) error {
 	errs := make([]error, 0, len(objs))
 	for _, o := range objs {
-		err := t.Client.Delete(ctx, o)
+		err := t.Delete(ctx, o)
 		if apierrors.IsNotFound(err) {
 			// If the object is not found, it must've been garbage collected
 			// already. For example, if we delete namespace first and then
@@ -213,7 +213,7 @@ func (t *TestEnvironment) CreateNamespace(ctx goctx.Context, name string) (*core
 		},
 	}
 
-	if err := t.Client.Create(ctx, ns); err != nil {
+	if err := t.Create(ctx, ns); err != nil {
 		return nil, err
 	}
 
@@ -222,7 +222,7 @@ func (t *TestEnvironment) CreateNamespace(ctx goctx.Context, name string) (*core
 
 func (t *TestEnvironment) CreateObjects(ctx goctx.Context, objs ...client.Object) error {
 	for i := range objs {
-		if err := t.Client.Create(ctx, objs[i]); err != nil {
+		if err := t.Create(ctx, objs[i]); err != nil {
 			return err
 		}
 	}
