@@ -43,21 +43,21 @@ func TestControllers(t *testing.T) {
 	RunSpecs(t, "Controller Suite")
 }
 
+func TestEnvtestServesCAPIMachines(t *testing.T) {
+	if err := testEnv.GetAPIReader().List(t.Context(), &capiv1.MachineList{}); err != nil {
+		t.Fatalf("list CAPI machines in envtest: %v", err)
+	}
+}
+
 var (
 	testEnv *helpers.TestEnvironment
 	ctx     = ctrl.SetupSignalHandler()
 )
 
 func TestMain(m *testing.M) {
-	code := 0
-
-	defer func() { os.Exit(code) }()
-
 	setup()
-
 	defer teardown()
-
-	code = m.Run()
+	m.Run()
 }
 
 func setup() {
