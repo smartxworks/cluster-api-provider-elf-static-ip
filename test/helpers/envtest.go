@@ -43,7 +43,7 @@ import (
 	"k8s.io/client-go/tools/clientcmd"
 	"k8s.io/client-go/tools/clientcmd/api"
 	"k8s.io/klog/v2"
-	addonsv1 "sigs.k8s.io/cluster-api/api/addons/v1beta1"
+	addonsv1 "sigs.k8s.io/cluster-api/api/addons/v1beta2"
 	bootstrapv1 "sigs.k8s.io/cluster-api/api/bootstrap/kubeadm/v1beta2"
 	controlplanev1 "sigs.k8s.io/cluster-api/api/controlplane/kubeadm/v1beta2"
 	capiv1 "sigs.k8s.io/cluster-api/api/core/v1beta2"
@@ -81,16 +81,13 @@ func init() {
 	utilruntime.Must(capev1.AddToScheme(scheme))
 	utilruntime.Must(ipamv1.AddToScheme(scheme))
 
-	crdPaths = []string{}
-
-	// append CAPI CRDs path
-	if capiPaths := getFilePathToCAPICRDs(); len(capiPaths) > 0 {
-		crdPaths = append(crdPaths, capiPaths...)
-	}
-
-	// append CAPE CRDs path
-	if capePath := getFilePathToCAPECRDs(); capePath != "" {
-		crdPaths = append(crdPaths, capePath)
+	// CAPI API types are in a separate module from the CRD manifests.
+	capiDir := moduleDir("sigs.k8s.io/cluster-api/util")
+	capeDir := moduleDir("github.com/smartxworks/cluster-api-provider-elf")
+	crdPaths = []string{
+		filepath.Join(capiDir, "core", "config", "crd", "bases"),
+		filepath.Join(capiDir, "controlplane", "kubeadm", "config", "crd", "bases"),
+		filepath.Join(capeDir, "config", "crd", "bases"),
 	}
 }
 
@@ -263,37 +260,13 @@ func CreateKubeconfig(cfg *rest.Config, clusterName string) (string, error) {
 	return kubeconfig, nil
 }
 
-func getFilePathToCAPICRDs() []string {
-	packageName := "sigs.k8s.io/cluster-api"
-	packageConfig := &packages.Config{
-		Mode: packages.NeedModule,
-	}
-
-	pkgs, err := packages.Load(packageConfig, packageName)
+func moduleDir(pkg string) string {
+	pkgs, err := packages.Load(&packages.Config{Mode: packages.NeedModule}, pkg)
 	if err != nil {
-		return nil
+		panic(fmt.Errorf("load %s: %w", pkg, err))
 	}
-
-	pkg := pkgs[0]
-
-	return []string{
-		filepath.Join(pkg.Module.Dir, "config", "crd", "bases"),
-		filepath.Join(pkg.Module.Dir, "controlplane", "kubeadm", "config", "crd", "bases"),
+	if len(pkgs) != 1 || pkgs[0].Module == nil {
+		panic("cannot locate module for " + pkg)
 	}
-}
-
-func getFilePathToCAPECRDs() string {
-	packageName := "github.com/smartxworks/cluster-api-provider-elf"
-	packageConfig := &packages.Config{
-		Mode: packages.NeedModule,
-	}
-
-	pkgs, err := packages.Load(packageConfig, packageName)
-	if err != nil {
-		return ""
-	}
-
-	pkg := pkgs[0]
-
-	return filepath.Join(pkg.Module.Dir, "config", "crd", "bases")
+	return pkgs[0].Module.Dir
 }

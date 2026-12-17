@@ -88,7 +88,7 @@ help: ## Display this help.
 ## --------------------------------------
 
 ENVTEST ?= $(BIN_DIR)/setup-envtest
-ENVTEST_K8S_VERSION ?= 1.33.0
+ENVTEST_K8S_VERSION ?= 1.36.0
 ENVTEST_VERSION ?= $(shell go list -m -f "{{ .Version }}" sigs.k8s.io/controller-runtime | awk -F'[v.]' '{printf "release-%d.%d", $$2, $$3}')
 
 .PHONY: envtest
