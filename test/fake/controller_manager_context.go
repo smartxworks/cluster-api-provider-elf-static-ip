@@ -18,7 +18,7 @@ package fake
 
 import (
 	ipamv1 "github.com/metal3-io/ip-address-manager/api/v1alpha1"
-	capev1 "github.com/smartxworks/cluster-api-provider-elf/api/v1beta1"
+	capev1 "github.com/smartxworks/cluster-api-provider-elf/api/v1beta2"
 	capecontext "github.com/smartxworks/cluster-api-provider-elf/pkg/context"
 	capefake "github.com/smartxworks/cluster-api-provider-elf/test/fake"
 	"k8s.io/apimachinery/pkg/runtime"

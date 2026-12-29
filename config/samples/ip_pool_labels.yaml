@@ -19,7 +19,7 @@ spec:
   # optional
   dnsServers: []
 ---
-apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
+apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
 kind: ElfMachineTemplate
 metadata:
   name: elfk8s8-control-plane
@@ -41,7 +41,7 @@ spec:
           vlan: YOUR_VLAN
       template: YOUR_VM_TEMPLATE
 ---
-apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
+apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
 kind: ElfMachineTemplate
 metadata:
   name: mycluster

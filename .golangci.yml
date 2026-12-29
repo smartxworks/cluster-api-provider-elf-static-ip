@@ -105,7 +105,7 @@ linters:
           alias: conditionsv1beta1
         - pkg: sigs.k8s.io/cluster-api/test/e2e
           alias: capie2e
-        - pkg: github.com/smartxworks/cluster-api-provider-elf/api/v1beta1
+        - pkg: github.com/smartxworks/cluster-api-provider-elf/api/v1beta2
           alias: capev1
       no-unaliased: true
     revive:

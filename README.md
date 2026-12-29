@@ -33,7 +33,7 @@ spec:
   prefix: 16
   gateway: 10.255.0.1
 
-apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
+apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
 kind: ElfMachineTemplate
 metadata:
   name: elfk8s8-control-plane
@@ -55,7 +55,7 @@ spec:
           vlan: dd1f408f-7715-48c1-a817-13c3568f1d93_4cd00407-63ca-440b-80b7-ceacfccb8d08
       template: cl7hao0tseso80758osh921f1
 
-apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
+apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
 kind: ElfMachineTemplate
 metadata:
   name: elfk8s8-worker
@@ -98,7 +98,7 @@ spec:
   gateway: 10.255.0.1
 
 ---
-apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
+apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
 kind: ElfMachineTemplate
 metadata:
   name: elfk8s8-control-plane
@@ -121,7 +121,7 @@ spec:
           vlan: dd1f408f-7715-48c1-a817-13c3568f1d93_4cd00407-63ca-440b-80b7-ceacfccb8d08
       template: cl7hao0tseso80758osh921f1
 
-apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
+apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
 kind: ElfMachineTemplate
 metadata:
   name: elfk8s8-worker
